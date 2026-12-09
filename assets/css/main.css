@@ -3158,6 +3158,27 @@ html:not(.js) .island,
   border-top: 1px solid var(--line-d);
   font-size: 0.82rem;
 }
+/* privacidade, termos e Instagram (área de toque confortável no celular) */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 22px;
+}
+.footer__legal a {
+  padding: 6px 0;
+}
+.footer__legal a:hover {
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .footer__bottom {
+    flex-direction: column;
+  }
+  .footer__legal {
+    justify-content: flex-start;
+  }
+}
 
 /* ---------- cursor contextual ---------- */
 .cursor {
@@ -5125,5 +5146,52 @@ html.ct-aberto {
   .ct-modal[open] .ct-card,
   .ct-modal--agua[open]::before {
     animation: none;
+  }
+}
+
+/* ---------- imprensa (página inicial) ---------- */
+.press {
+  background: var(--foam);
+  padding: clamp(80px, 10vw, 140px) 0;
+}
+.press__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 6vw, 100px);
+  align-items: start;
+}
+.press__card {
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--line-l);
+  border-top: 4px solid var(--orange);
+}
+.press__meta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--orange-ink);
+}
+.press__title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+}
+.press__text {
+  margin: 14px 0 22px;
+  color: var(--ink-2);
+}
+.press__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+@media (max-width: 900px) {
+  .press__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

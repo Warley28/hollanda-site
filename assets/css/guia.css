@@ -377,3 +377,48 @@
     justify-content: center;
   }
 }
+
+/* ---------- páginas jurídicas (privacidade e termos): capa curta, só texto ---------- */
+.legal-hero {
+  color: #fff;
+  background: var(--deep);
+  padding: calc(var(--nav-h) + 40px) 0 clamp(48px, 7vw, 80px);
+}
+.legal-hero .crumbs {
+  padding-top: 0;
+  margin-bottom: 28px;
+}
+.legal-hero h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.legal-hero p {
+  margin: 18px 0 0;
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.legal .guide__section ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  color: var(--ink-2);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+.legal .guide__section li + li {
+  margin-top: 6px;
+}
+.legal .guide__section a {
+  color: var(--orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal .guide__section {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.legal .guide__body > .guide__section:first-child {
+  margin-top: 0;
+}
