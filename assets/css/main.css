@@ -5149,49 +5149,214 @@ html.ct-aberto {
   }
 }
 
-/* ---------- imprensa (página inicial) ---------- */
+/* ---------- imprensa (página inicial): um recorte de jornal levemente inclinado sobre o papel ---------- */
 .press {
   background: var(--foam);
-  padding: clamp(80px, 10vw, 140px) 0;
+  padding: clamp(90px, 11vw, 160px) 0;
+  overflow: hidden;
 }
 .press__grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(32px, 6vw, 100px);
-  align-items: start;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
 }
-.press__card {
-  padding: clamp(24px, 3.4vw, 40px);
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 1px solid var(--line-l);
-  border-top: 4px solid var(--orange);
-}
-.press__meta {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--orange-ink);
-}
-.press__title {
-  margin: 12px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  line-height: 1.1;
-}
-.press__text {
-  margin: 14px 0 22px;
+.press__lead {
+  margin: 22px 0 30px;
+  max-width: 34ch;
   color: var(--ink-2);
 }
 .press__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 32px;
+  gap: 12px;
 }
-@media (max-width: 900px) {
+.press__links svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* botão com contorno, para fundo claro */
+.btn--line {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.btn--line::before {
+  background: var(--ink);
+}
+.btn--line:hover {
+  color: #fff;
+}
+.press__clip {
+  position: relative;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(11, 26, 51, 0.12), 0 2px 6px rgba(11, 26, 51, 0.06);
+  transform: rotate(-1.2deg);
+  transition: transform 0.8s var(--ease), box-shadow 0.8s var(--ease);
+}
+.press__clip:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 40px 80px rgba(11, 26, 51, 0.16), 0 2px 6px rgba(11, 26, 51, 0.06);
+}
+/* cabeçalho de jornal: nomes dos veículos entre filetes duplos */
+.press__mast {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.press__mast i {
+  width: 1px;
+  height: 18px;
+  background: var(--line-l);
+}
+.press__mast time {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.press__body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: clamp(20px, 2.6vw, 32px);
+  align-items: center;
+  margin-top: 24px;
+}
+.press__photo {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sand);
+}
+.press__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.press__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.press__quote {
+  margin: 22px 0 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--orange);
+}
+.press__quote p {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.press__quote cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.press__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-l);
+}
+.press__stats dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--deep);
+}
+.press__stats dt::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+.press__stats dd {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.press__note {
+  margin: 20px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
   .press__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .press__clip {
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  .press__body {
+    grid-template-columns: 96px 1fr;
+    align-items: start;
+  }
+  .press__photo {
+    border-radius: 12px;
+  }
+  /* celular: foto e manchete lado a lado; a frase do Guilherme ocupa a largura toda embaixo */
+  .press__text {
+    display: contents;
+  }
+  .press__title {
+    align-self: center;
+  }
+  .press__quote {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+  .press__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .press__mast time {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press__clip,
+  .press__clip:hover {
+    transform: none;
+    transition: none;
   }
 }
